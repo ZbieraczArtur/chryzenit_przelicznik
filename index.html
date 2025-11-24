@@ -1,0 +1,178 @@
+import React, { useState } from 'react';
+import { Sun, Moon, ArrowRightLeft, Globe, Star } from 'lucide-react';
+
+export default function ChryzenitCalculator() {
+  const [darkMode, setDarkMode] = useState(false);
+  const [earthYears, setEarthYears] = useState('');
+  const [chryzenitYears, setChryzenitYears] = useState('');
+  const [activeTab, setActiveTab] = useState('earth');
+
+  const CONVERSION_FACTOR = 1.425792812;
+
+  const convertEarthToChryzenit = (years) => {
+    const result = parseFloat(years) * CONVERSION_FACTOR;
+    return isNaN(result) ? '' : result.toFixed(4);
+  };
+
+  const convertChryzenitToEarth = (years) => {
+    const result = parseFloat(years) / CONVERSION_FACTOR;
+    return isNaN(result) ? '' : result.toFixed(4);
+  };
+
+  const handleEarthChange = (value) => {
+    setEarthYears(value);
+    setChryzenitYears(convertEarthToChryzenit(value));
+  };
+
+  const handleChryzenitChange = (value) => {
+    setChryzenitYears(value);
+    setEarthYears(convertChryzenitToEarth(value));
+  };
+
+  const swapValues = () => {
+    const temp = earthYears;
+    setEarthYears(chryzenitYears);
+    setChryzenitYears(temp);
+  };
+
+  const bgGradient = darkMode
+    ? 'bg-gradient-to-br from-slate-900 via-blue-950 to-slate-800'
+    : 'bg-gradient-to-br from-green-50 via-yellow-50 to-white';
+
+  const cardBg = darkMode ? 'bg-slate-800/80' : 'bg-white/90';
+  const textColor = darkMode ? 'text-yellow-400' : 'text-green-700';
+  const textSecondary = darkMode ? 'text-blue-200' : 'text-green-600';
+  const inputBg = darkMode ? 'bg-slate-700' : 'bg-green-50';
+  const inputText = darkMode ? 'text-yellow-300' : 'text-green-800';
+  const borderColor = darkMode ? 'border-blue-700' : 'border-green-300';
+  const buttonBg = darkMode ? 'bg-blue-900 hover:bg-blue-800' : 'bg-green-600 hover:bg-green-700';
+  const accentColor = darkMode ? 'text-yellow-300' : 'text-yellow-600';
+
+  return (
+    <div className={`min-h-screen ${bgGradient} flex items-center justify-center p-4 transition-all duration-500`}>
+      <div className={`${cardBg} backdrop-blur-lg rounded-3xl shadow-2xl p-8 max-w-2xl w-full border-2 ${borderColor} transition-all duration-500`}>
+        {/* Header */}
+        <div className="flex justify-between items-center mb-8">
+          <div className="flex items-center gap-3">
+            <Star className={`${accentColor} w-10 h-10`} fill="currentColor" />
+            <h1 className={`text-3xl font-bold ${textColor}`}>
+              Kalkulator Lat Chryzenickich
+            </h1>
+          </div>
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className={`${buttonBg} p-3 rounded-full text-white transition-all duration-300 hover:scale-110`}
+          >
+            {darkMode ? <Sun className="w-6 h-6" /> : <Moon className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {/* Planet Info */}
+        <div className={`${inputBg} rounded-2xl p-6 mb-8 border ${borderColor}`}>
+          <h2 className={`text-xl font-semibold ${textColor} mb-4 flex items-center gap-2`}>
+            <Star className={accentColor} />
+            Planeta Chryzenit
+          </h2>
+          <div className={`grid grid-cols-2 gap-4 ${textSecondary} text-sm`}>
+            <div>
+              <p className="font-semibold">Rok:</p>
+              <p>236 dób lokalnych</p>
+              <p>256,05 dni ziemskich</p>
+            </div>
+            <div>
+              <p className="font-semibold">Doba:</p>
+              <p>26h 2m 20s ziemskich</p>
+            </div>
+            <div>
+              <p className="font-semibold">Miesiące:</p>
+              <p>8 miesięcy/rok</p>
+            </div>
+            <div>
+              <p className="font-semibold">Tydzień:</p>
+              <p>7 dni, 4 tygodnie/miesiąc</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Converter */}
+        <div className="space-y-6">
+          {/* Earth Years Input */}
+          <div className={`${inputBg} rounded-xl p-6 border-2 ${borderColor} transition-all duration-300 ${activeTab === 'earth' ? 'ring-4 ring-yellow-400/50' : ''}`}>
+            <div className="flex items-center gap-3 mb-3">
+              <Globe className={textColor} />
+              <label className={`text-lg font-semibold ${textColor}`}>
+                Lata Ziemskie
+              </label>
+            </div>
+            <input
+              type="number"
+              value={earthYears}
+              onChange={(e) => {
+                setActiveTab('earth');
+                handleEarthChange(e.target.value);
+              }}
+              onFocus={() => setActiveTab('earth')}
+              placeholder="Wprowadź lata ziemskie"
+              className={`w-full ${inputBg} ${inputText} border-2 ${borderColor} rounded-lg px-4 py-3 text-xl font-semibold focus:outline-none focus:ring-4 focus:ring-yellow-400/50 transition-all`}
+            />
+          </div>
+
+          {/* Swap Button */}
+          <div className="flex justify-center">
+            <button
+              onClick={swapValues}
+              className={`${buttonBg} p-4 rounded-full text-white transition-all duration-300 hover:scale-110 hover:rotate-180 shadow-lg`}
+            >
+              <ArrowRightLeft className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Chryzenit Years Input */}
+          <div className={`${inputBg} rounded-xl p-6 border-2 ${borderColor} transition-all duration-300 ${activeTab === 'chryzenit' ? 'ring-4 ring-yellow-400/50' : ''}`}>
+            <div className="flex items-center gap-3 mb-3">
+              <Star className={accentColor} fill="currentColor" />
+              <label className={`text-lg font-semibold ${textColor}`}>
+                Lata Chryzenickie
+              </label>
+            </div>
+            <input
+              type="number"
+              value={chryzenitYears}
+              onChange={(e) => {
+                setActiveTab('chryzenit');
+                handleChryzenitChange(e.target.value);
+              }}
+              onFocus={() => setActiveTab('chryzenit')}
+              placeholder="Wprowadź lata chryzenickie"
+              className={`w-full ${inputBg} ${inputText} border-2 ${borderColor} rounded-lg px-4 py-3 text-xl font-semibold focus:outline-none focus:ring-4 focus:ring-yellow-400/50 transition-all`}
+            />
+          </div>
+        </div>
+
+        {/* Conversion Formula */}
+        {(earthYears || chryzenitYears) && (
+          <div className={`mt-8 ${inputBg} rounded-xl p-6 border ${borderColor}`}>
+            <h3 className={`text-lg font-semibold ${textColor} mb-3`}>Współczynnik konwersji:</h3>
+            <p className={`${textSecondary} text-sm`}>
+              1 rok ziemski = 1,426 roku chryzenickiego
+            </p>
+            <p className={`${textSecondary} text-sm`}>
+              1 rok chryzenicki = 0,701 roku ziemskiego
+            </p>
+          </div>
+        )}
+
+        {/* Quick Reference */}
+        <div className={`mt-6 ${inputBg} rounded-xl p-4 border ${borderColor}`}>
+          <h3 className={`text-sm font-semibold ${textColor} mb-2`}>Szybka referencja:</h3>
+          <div className={`grid grid-cols-2 gap-2 ${textSecondary} text-xs`}>
+            <div>10 lat Z = 14,26 lat Ch</div>
+            <div>10 lat Ch = 7,01 lat Z</div>
+            <div>100 lat Z = 142,58 lat Ch</div>
+            <div>100 lat Ch = 70,12 lat Z</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
