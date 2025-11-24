@@ -1,178 +1,139 @@
-import React, { useState } from 'react';
-import { Sun, Moon, ArrowRightLeft, Globe, Star } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Lat Chryzenit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="light-theme">
+        <div class="container">
+            <!-- Header -->
+            <div class="card header-card">
+                <div class="header-content">
+                    <div>
+                        <h1 class="title">Kalkulator Lat Chryzenit</h1>
+                        <p class="subtitle">Przelicznik lat między Ziemią a planetą Chryzenit</p>
+                    </div>
+                    <button id="themeToggle" class="icon-button" aria-label="Zmień motyw">
+                        <svg id="sunIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg id="moonIcon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
 
-export default function ChryzenitCalculator() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [earthYears, setEarthYears] = useState('');
-  const [chryzenitYears, setChryzenitYears] = useState('');
-  const [activeTab, setActiveTab] = useState('earth');
+            <!-- Calculator -->
+            <div class="card calculator-card">
+                <div class="calculator-content">
+                    <!-- Earth Years Input -->
+                    <div class="input-group">
+                        <label class="input-label">Lata Ziemskie</label>
+                        <input 
+                            type="number" 
+                            id="earthYears" 
+                            class="input-field" 
+                            placeholder="Wprowadź liczbę lat ziemskich"
+                            step="0.0001"
+                        >
+                        <p class="input-hint">1 rok ziemski = 365 dni</p>
+                    </div>
 
-  const CONVERSION_FACTOR = 1.425792812;
+                    <!-- Swap Button -->
+                    <div class="swap-container">
+                        <button id="swapButton" class="icon-button-large" aria-label="Zamień wartości">
+                            <svg class="icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="17 1 21 5 17 9"></polyline>
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                <polyline points="7 23 3 19 7 15"></polyline>
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                            </svg>
+                        </button>
+                    </div>
 
-  const convertEarthToChryzenit = (years) => {
-    const result = parseFloat(years) * CONVERSION_FACTOR;
-    return isNaN(result) ? '' : result.toFixed(4);
-  };
+                    <!-- Chryzenit Years Input -->
+                    <div class="input-group">
+                        <label class="input-label">Lata Chryzenickie</label>
+                        <input 
+                            type="number" 
+                            id="chrizenitYears" 
+                            class="input-field" 
+                            placeholder="Wprowadź liczbę lat chryzenickich"
+                            step="0.0001"
+                        >
+                        <p class="input-hint">1 rok chryzenicki = 236 dób lokalnych (256.05 dni ziemskich)</p>
+                    </div>
 
-  const convertChryzenitToEarth = (years) => {
-    const result = parseFloat(years) / CONVERSION_FACTOR;
-    return isNaN(result) ? '' : result.toFixed(4);
-  };
+                    <!-- Action Buttons -->
+                    <div class="button-group">
+                        <button id="clearButton" class="button button-primary">Wyczyść</button>
+                        <button id="infoToggle" class="button button-secondary">
+                            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Informacje
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-  const handleEarthChange = (value) => {
-    setEarthYears(value);
-    setChryzenitYears(convertEarthToChryzenit(value));
-  };
+            <!-- Info Panel -->
+            <div id="infoPanel" class="card info-card hidden">
+                <h3 class="info-title">Dane planety Chryzenit</h3>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <p class="info-box-title">Długość roku:</p>
+                        <p>236 dób lokalnych</p>
+                        <p>256.05 dni ziemskich</p>
+                    </div>
+                    <div class="info-box">
+                        <p class="info-box-title">Struktura kalendarza:</p>
+                        <p>8 miesięcy w roku</p>
+                        <p>4 tygodnie w miesiącu</p>
+                        <p>7 dni w tygodniu</p>
+                    </div>
+                    <div class="info-box">
+                        <p class="info-box-title">Długość doby:</p>
+                        <p>26 godzin 2 minuty 20 sekund</p>
+                        <p>(w godzinach ziemskich)</p>
+                    </div>
+                    <div class="info-box">
+                        <p class="info-box-title">Współczynnik konwersji:</p>
+                        <p>1 rok ziemski ≈ 1.426 roku chryzenickiego</p>
+                        <p>1 rok chryzenicki ≈ 0.701 roku ziemskiego</p>
+                    </div>
+                </div>
+                <div class="info-examples">
+                    <p class="info-box-title">Przykłady:</p>
+                    <ul>
+                        <li>• 10 lat ziemskich = 14.26 chryzenickich</li>
+                        <li>• 100 lat ziemskich = 142.58 chryzenickich</li>
+                        <li>• 2000 lat ziemskich = 2851.60 chryzenickich</li>
+                    </ul>
+                </div>
+            </div>
 
-  const handleChryzenitChange = (value) => {
-    setChryzenitYears(value);
-    setEarthYears(convertChryzenitToEarth(value));
-  };
-
-  const swapValues = () => {
-    const temp = earthYears;
-    setEarthYears(chryzenitYears);
-    setChryzenitYears(temp);
-  };
-
-  const bgGradient = darkMode
-    ? 'bg-gradient-to-br from-slate-900 via-blue-950 to-slate-800'
-    : 'bg-gradient-to-br from-green-50 via-yellow-50 to-white';
-
-  const cardBg = darkMode ? 'bg-slate-800/80' : 'bg-white/90';
-  const textColor = darkMode ? 'text-yellow-400' : 'text-green-700';
-  const textSecondary = darkMode ? 'text-blue-200' : 'text-green-600';
-  const inputBg = darkMode ? 'bg-slate-700' : 'bg-green-50';
-  const inputText = darkMode ? 'text-yellow-300' : 'text-green-800';
-  const borderColor = darkMode ? 'border-blue-700' : 'border-green-300';
-  const buttonBg = darkMode ? 'bg-blue-900 hover:bg-blue-800' : 'bg-green-600 hover:bg-green-700';
-  const accentColor = darkMode ? 'text-yellow-300' : 'text-yellow-600';
-
-  return (
-    <div className={`min-h-screen ${bgGradient} flex items-center justify-center p-4 transition-all duration-500`}>
-      <div className={`${cardBg} backdrop-blur-lg rounded-3xl shadow-2xl p-8 max-w-2xl w-full border-2 ${borderColor} transition-all duration-500`}>
-        {/* Header */}
-        <div className="flex justify-between items-center mb-8">
-          <div className="flex items-center gap-3">
-            <Star className={`${accentColor} w-10 h-10`} fill="currentColor" />
-            <h1 className={`text-3xl font-bold ${textColor}`}>
-              Kalkulator Lat Chryzenickich
-            </h1>
-          </div>
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className={`${buttonBg} p-3 rounded-full text-white transition-all duration-300 hover:scale-110`}
-          >
-            {darkMode ? <Sun className="w-6 h-6" /> : <Moon className="w-6 h-6" />}
-          </button>
+            <!-- Footer -->
+            <div class="footer">
+                <p>Kalkulator Lat Chryzenit © 2025</p>
+            </div>
         </div>
-
-        {/* Planet Info */}
-        <div className={`${inputBg} rounded-2xl p-6 mb-8 border ${borderColor}`}>
-          <h2 className={`text-xl font-semibold ${textColor} mb-4 flex items-center gap-2`}>
-            <Star className={accentColor} />
-            Planeta Chryzenit
-          </h2>
-          <div className={`grid grid-cols-2 gap-4 ${textSecondary} text-sm`}>
-            <div>
-              <p className="font-semibold">Rok:</p>
-              <p>236 dób lokalnych</p>
-              <p>256,05 dni ziemskich</p>
-            </div>
-            <div>
-              <p className="font-semibold">Doba:</p>
-              <p>26h 2m 20s ziemskich</p>
-            </div>
-            <div>
-              <p className="font-semibold">Miesiące:</p>
-              <p>8 miesięcy/rok</p>
-            </div>
-            <div>
-              <p className="font-semibold">Tydzień:</p>
-              <p>7 dni, 4 tygodnie/miesiąc</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Converter */}
-        <div className="space-y-6">
-          {/* Earth Years Input */}
-          <div className={`${inputBg} rounded-xl p-6 border-2 ${borderColor} transition-all duration-300 ${activeTab === 'earth' ? 'ring-4 ring-yellow-400/50' : ''}`}>
-            <div className="flex items-center gap-3 mb-3">
-              <Globe className={textColor} />
-              <label className={`text-lg font-semibold ${textColor}`}>
-                Lata Ziemskie
-              </label>
-            </div>
-            <input
-              type="number"
-              value={earthYears}
-              onChange={(e) => {
-                setActiveTab('earth');
-                handleEarthChange(e.target.value);
-              }}
-              onFocus={() => setActiveTab('earth')}
-              placeholder="Wprowadź lata ziemskie"
-              className={`w-full ${inputBg} ${inputText} border-2 ${borderColor} rounded-lg px-4 py-3 text-xl font-semibold focus:outline-none focus:ring-4 focus:ring-yellow-400/50 transition-all`}
-            />
-          </div>
-
-          {/* Swap Button */}
-          <div className="flex justify-center">
-            <button
-              onClick={swapValues}
-              className={`${buttonBg} p-4 rounded-full text-white transition-all duration-300 hover:scale-110 hover:rotate-180 shadow-lg`}
-            >
-              <ArrowRightLeft className="w-6 h-6" />
-            </button>
-          </div>
-
-          {/* Chryzenit Years Input */}
-          <div className={`${inputBg} rounded-xl p-6 border-2 ${borderColor} transition-all duration-300 ${activeTab === 'chryzenit' ? 'ring-4 ring-yellow-400/50' : ''}`}>
-            <div className="flex items-center gap-3 mb-3">
-              <Star className={accentColor} fill="currentColor" />
-              <label className={`text-lg font-semibold ${textColor}`}>
-                Lata Chryzenickie
-              </label>
-            </div>
-            <input
-              type="number"
-              value={chryzenitYears}
-              onChange={(e) => {
-                setActiveTab('chryzenit');
-                handleChryzenitChange(e.target.value);
-              }}
-              onFocus={() => setActiveTab('chryzenit')}
-              placeholder="Wprowadź lata chryzenickie"
-              className={`w-full ${inputBg} ${inputText} border-2 ${borderColor} rounded-lg px-4 py-3 text-xl font-semibold focus:outline-none focus:ring-4 focus:ring-yellow-400/50 transition-all`}
-            />
-          </div>
-        </div>
-
-        {/* Conversion Formula */}
-        {(earthYears || chryzenitYears) && (
-          <div className={`mt-8 ${inputBg} rounded-xl p-6 border ${borderColor}`}>
-            <h3 className={`text-lg font-semibold ${textColor} mb-3`}>Współczynnik konwersji:</h3>
-            <p className={`${textSecondary} text-sm`}>
-              1 rok ziemski = 1,426 roku chryzenickiego
-            </p>
-            <p className={`${textSecondary} text-sm`}>
-              1 rok chryzenicki = 0,701 roku ziemskiego
-            </p>
-          </div>
-        )}
-
-        {/* Quick Reference */}
-        <div className={`mt-6 ${inputBg} rounded-xl p-4 border ${borderColor}`}>
-          <h3 className={`text-sm font-semibold ${textColor} mb-2`}>Szybka referencja:</h3>
-          <div className={`grid grid-cols-2 gap-2 ${textSecondary} text-xs`}>
-            <div>10 lat Z = 14,26 lat Ch</div>
-            <div>10 lat Ch = 7,01 lat Z</div>
-            <div>100 lat Z = 142,58 lat Ch</div>
-            <div>100 lat Ch = 70,12 lat Z</div>
-          </div>
-        </div>
-      </div>
     </div>
-  );
-}
+
+    <script src="script.js"></script>
+</body>
+</html>
