@@ -1,139 +1,261 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Lat Chryzenit</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Uniwersum Chryzenit</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
     <div id="app" class="light-theme">
-        <div class="container">
-            <!-- Header -->
-            <div class="card header-card">
-                <div class="header-content">
-                    <div>
-                        <h1 class="title">Kalkulator Lat Chryzenit</h1>
-                        <p class="subtitle">Przelicznik lat między Ziemią a planetą Chryzenit</p>
-                    </div>
-                    <button id="themeToggle" class="icon-button" aria-label="Zmień motyw">
-                        <svg id="sunIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <svg id="moonIcon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </button>
-                </div>
+        <!-- Nagłówek -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌌 Uniwersum Chryzenit</h1>
+                <button id="themeToggle" class="icon-button" aria-label="Zmień motyw">
+                    <span id="themeIcon">☀️</span>
+                </button>
             </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-tab="converter">📅 Konwerter</button>
+                <button class="nav-btn" data-tab="calculators">🧮 Kalkulatory</button>
+                <button class="nav-btn" data-tab="calendar">📆 Kalendarz</button>
+                <button class="nav-btn" data-tab="moons">🌙 Księżyce</button>
+                <button class="nav-btn" data-tab="timeline">⏳ Oś czasu</button>
+                <button class="nav-btn" data-tab="settings">⚙️ Ustawienia</button>
+            </nav>
+        </header>
 
-            <!-- Calculator -->
-            <div class="card calculator-card">
-                <div class="calculator-content">
-                    <!-- Earth Years Input -->
+        <main class="container">
+            <!-- ===== KONWERTER DAT ===== -->
+            <section id="tab-converter" class="tab-content active">
+                <div class="card">
+                    <h2>📅 Konwerter dat</h2>
+                    <div class="converter-grid">
+                        <div class="input-group">
+                            <label>Data ziemska (DD.MM.YYYY)</label>
+                            <input type="text" id="earthDateInput" placeholder="np. 12.10.2026" />
+                            <button id="toChryzenitBtn" class="button">→ Przelicz na chryzenicką</button>
+                        </div>
+                        <div class="input-group">
+                            <label>Data chryzenicka (DD Miesiąc RRRR)</label>
+                            <input type="text" id="chryzenitDateInput" placeholder="np. 18 Żniwienia 1137" />
+                            <button id="toEarthBtn" class="button">→ Przelicz na ziemską</button>
+                        </div>
+                    </div>
+                    <div id="converterResult" class="result-box"></div>
+                </div>
+            </section>
+
+            <!-- ===== KALKULATORY ===== -->
+            <section id="tab-calculators" class="tab-content">
+                <div class="card">
+                    <h2>🧮 Kalkulatory</h2>
+                    <div class="calc-tabs">
+                        <button class="calc-tab-btn active" data-calc="age">Wiek</button>
+                        <button class="calc-tab-btn" data-calc="pregnancy">Ciąża</button>
+                        <button class="calc-tab-btn" data-calc="travel">Podróże</button>
+                        <button class="calc-tab-btn" data-calc="generations">Pokolenia</button>
+                        <button class="calc-tab-btn" data-calc="biological">Wiek biologiczny</button>
+                        <button class="calc-tab-btn" data-calc="lifespan">Długość życia</button>
+                        <button class="calc-tab-btn" data-calc="yearPercent">Procent roku</button>
+                    </div>
+                    <div id="calc-content">
+                        <!-- Wiek -->
+                        <div class="calc-panel active" id="calc-age">
+                            <h3>📊 Kalkulator wieku</h3>
+                            <div class="input-group">
+                                <label>Data urodzenia (chryzenicka)</label>
+                                <input type="text" id="birthDateInput" placeholder="np. 43 Odwilżca 1187" />
+                            </div>
+                            <div class="input-group">
+                                <label>Data aktualna (chryzenicka)</label>
+                                <input type="text" id="currentDateInput" placeholder="np. 14 Schyłca 1214" />
+                            </div>
+                            <button id="calcAgeBtn" class="button">Oblicz wiek</button>
+                            <div id="ageResult" class="result-box"></div>
+                        </div>
+                        <!-- Ciąża -->
+                        <div class="calc-panel" id="calc-pregnancy">
+                            <h3>🤰 Kalkulator ciąży</h3>
+                            <div class="input-group">
+                                <label>Data poczęcia (chryzenicka)</label>
+                                <input type="text" id="conceptionDateInput" placeholder="np. 14 Przedkwitu 1205" />
+                            </div>
+                            <button id="calcPregnancyBtn" class="button">Oblicz przewidywany poród</button>
+                            <div id="pregnancyResult" class="result-box"></div>
+                        </div>
+                        <!-- Podróże -->
+                        <div class="calc-panel" id="calc-travel">
+                            <h3>🚀 Kalkulator podróży</h3>
+                            <div class="input-group">
+                                <label>Odległość (km)</label>
+                                <input type="number" id="travelDistance" placeholder="np. 1200" />
+                            </div>
+                            <div class="input-group">
+                                <label>Średnia prędkość (km/dzień ziemski)</label>
+                                <input type="number" id="travelSpeed" placeholder="np. 24" step="0.1" />
+                            </div>
+                            <button id="calcTravelBtn" class="button">Oblicz czas</button>
+                            <div id="travelResult" class="result-box"></div>
+                        </div>
+                        <!-- Pokolenia -->
+                        <div class="calc-panel" id="calc-generations">
+                            <h3>👪 Kalkulator pokoleń</h3>
+                            <div class="input-group">
+                                <label>Średni wiek pierwszego dziecka (lata ziemskie)</label>
+                                <input type="number" id="genParentAge" placeholder="np. 24" step="0.1" />
+                            </div>
+                            <div class="input-group">
+                                <label>Rok początkowy (chryzenicki)</label>
+                                <input type="number" id="genStartYear" placeholder="np. 500" />
+                            </div>
+                            <button id="calcGenerationsBtn" class="button">Oblicz</button>
+                            <div id="generationsResult" class="result-box"></div>
+                        </div>
+                        <!-- Wiek biologiczny -->
+                        <div class="calc-panel" id="calc-biological">
+                            <h3>🧬 Wiek biologiczny</h3>
+                            <div class="input-group">
+                                <label>Wiek chryzenicki (lata)</label>
+                                <input type="number" id="bioChryzAge" placeholder="np. 30" step="0.1" />
+                            </div>
+                            <button id="calcBioBtn" class="button">Przelicz</button>
+                            <div id="bioResult" class="result-box"></div>
+                        </div>
+                        <!-- Długość życia -->
+                        <div class="calc-panel" id="calc-lifespan">
+                            <h3>⏳ Długość życia</h3>
+                            <div class="input-group">
+                                <label>Średnia długość życia (lata ziemskie)</label>
+                                <input type="number" id="lifeExpectancy" placeholder="np. 80" step="0.1" />
+                            </div>
+                            <button id="calcLifespanBtn" class="button">Przelicz</button>
+                            <div id="lifespanResult" class="result-box"></div>
+                        </div>
+                        <!-- Procent roku -->
+                        <div class="calc-panel" id="calc-yearPercent">
+                            <h3>📈 Procent roku</h3>
+                            <div class="input-group">
+                                <label>Dzień roku (1–236)</label>
+                                <input type="number" id="yearDayInput" placeholder="np. 173" min="1" max="236" />
+                            </div>
+                            <button id="calcPercentBtn" class="button">Oblicz</button>
+                            <div id="percentResult" class="result-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== KALENDARZ ===== -->
+            <section id="tab-calendar" class="tab-content">
+                <div class="card">
+                    <h2>📆 Generator kalendarza rocznego</h2>
                     <div class="input-group">
-                        <label class="input-label">Lata Ziemskie</label>
-                        <input 
-                            type="number" 
-                            id="earthYears" 
-                            class="input-field" 
-                            placeholder="Wprowadź liczbę lat ziemskich"
-                            step="0.0001"
-                        >
-                        <p class="input-hint">1 rok ziemski = 365 dni</p>
+                        <label>Rok chryzenicki</label>
+                        <input type="number" id="calendarYearInput" placeholder="np. 1200" />
                     </div>
-
-                    <!-- Swap Button -->
-                    <div class="swap-container">
-                        <button id="swapButton" class="icon-button-large" aria-label="Zamień wartości">
-                            <svg class="icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="17 1 21 5 17 9"></polyline>
-                                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                                <polyline points="7 23 3 19 7 15"></polyline>
-                                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <!-- Chryzenit Years Input -->
-                    <div class="input-group">
-                        <label class="input-label">Lata Chryzenickie</label>
-                        <input 
-                            type="number" 
-                            id="chrizenitYears" 
-                            class="input-field" 
-                            placeholder="Wprowadź liczbę lat chryzenickich"
-                            step="0.0001"
-                        >
-                        <p class="input-hint">1 rok chryzenicki = 236 dób lokalnych (256.05 dni ziemskich)</p>
-                    </div>
-
-                    <!-- Action Buttons -->
+                    <button id="generateCalendarBtn" class="button">Generuj</button>
+                    <div id="calendarResult" class="calendar-grid"></div>
                     <div class="button-group">
-                        <button id="clearButton" class="button button-primary">Wyczyść</button>
-                        <button id="infoToggle" class="button button-secondary">
-                            <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="16" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                            </svg>
-                            Informacje
-                        </button>
+                        <button id="printCalendarBtn" class="button">🖨️ Drukuj</button>
+                        <button id="exportPdfCalendarBtn" class="button">📄 PDF</button>
+                        <button id="exportPngCalendarBtn" class="button">🖼️ PNG</button>
                     </div>
                 </div>
-            </div>
+                <div class="card">
+                    <h2>🎉 Generator świąt ruchomych</h2>
+                    <div class="input-group">
+                        <label>Rok chryzenicki</label>
+                        <input type="number" id="holidayYearInput" placeholder="np. 1200" />
+                    </div>
+                    <button id="generateHolidayBtn" class="button">Generuj święta</button>
+                    <div id="holidayResult" class="result-box"></div>
+                </div>
+            </section>
 
-            <!-- Info Panel -->
-            <div id="infoPanel" class="card info-card hidden">
-                <h3 class="info-title">Dane planety Chryzenit</h3>
-                <div class="info-grid">
-                    <div class="info-box">
-                        <p class="info-box-title">Długość roku:</p>
-                        <p>236 dób lokalnych</p>
-                        <p>256.05 dni ziemskich</p>
+            <!-- ===== KSIĘŻYCE ===== -->
+            <section id="tab-moons" class="tab-content">
+                <div class="card">
+                    <h2>🌙 Fazy księżyców</h2>
+                    <div class="input-group">
+                        <label>Data chryzenicka (DD Miesiąc RRRR)</label>
+                        <input type="text" id="moonDateInput" placeholder="np. 18 Żniwienia 1137" />
                     </div>
-                    <div class="info-box">
-                        <p class="info-box-title">Struktura kalendarza:</p>
-                        <p>8 miesięcy w roku</p>
-                        <p>4 tygodnie w miesiącu</p>
-                        <p>7 dni w tygodniu</p>
-                    </div>
-                    <div class="info-box">
-                        <p class="info-box-title">Długość doby:</p>
-                        <p>26 godzin 2 minuty 20 sekund</p>
-                        <p>(w godzinach ziemskich)</p>
-                    </div>
-                    <div class="info-box">
-                        <p class="info-box-title">Współczynnik konwersji:</p>
-                        <p>1 rok ziemski ≈ 1.426 roku chryzenickiego</p>
-                        <p>1 rok chryzenicki ≈ 0.701 roku ziemskiego</p>
-                    </div>
+                    <button id="moonPhaseBtn" class="button">Pokaż fazy</button>
+                    <div id="moonResult" class="result-box"></div>
                 </div>
-                <div class="info-examples">
-                    <p class="info-box-title">Przykłady:</p>
-                    <ul>
-                        <li>• 10 lat ziemskich = 14.26 chryzenickich</li>
-                        <li>• 100 lat ziemskich = 142.58 chryzenickich</li>
-                        <li>• 2000 lat ziemskich = 2851.60 chryzenickich</li>
-                    </ul>
+                <div class="card">
+                    <h2>🔍 Wyszukiwarka podwójnych pełni</h2>
+                    <div class="input-group">
+                        <label>Od roku (chryzenicki)</label>
+                        <input type="number" id="doubleFullStart" placeholder="np. 1000" />
+                    </div>
+                    <div class="input-group">
+                        <label>Do roku (chryzenicki)</label>
+                        <input type="number" id="doubleFullEnd" placeholder="np. 1200" />
+                    </div>
+                    <button id="findDoubleFullBtn" class="button">Szukaj</button>
+                    <div id="doubleFullResult" class="result-box"></div>
                 </div>
-            </div>
+                <div class="card">
+                    <h2>🔮 Najbliższa podwójna pełnia</h2>
+                    <div class="input-group">
+                        <label>Data początkowa (chryzenicka)</label>
+                        <input type="text" id="nearestDoubleStart" placeholder="np. 18 Żniwienia 1137" />
+                    </div>
+                    <button id="nearestDoubleBtn" class="button">Znajdź</button>
+                    <div id="nearestDoubleResult" class="result-box"></div>
+                </div>
+            </section>
 
-            <!-- Footer -->
-            <div class="footer">
-                <p>Kalkulator Lat Chryzenit © 2025</p>
-            </div>
-        </div>
+            <!-- ===== OŚ CZASU ===== -->
+            <section id="tab-timeline" class="tab-content">
+                <div class="card">
+                    <h2>⏳ Oś czasu wydarzeń</h2>
+                    <div class="timeline-controls">
+                        <div class="input-group">
+                            <label>Rok (chryzenicki)</label>
+                            <input type="number" id="eventYear" placeholder="np. 1200" />
+                        </div>
+                        <div class="input-group">
+                            <label>Opis</label>
+                            <input type="text" id="eventDesc" placeholder="np. koronacja" />
+                        </div>
+                        <button id="addEventBtn" class="button">Dodaj wydarzenie</button>
+                    </div>
+                    <div id="timelineContainer" class="timeline-container">
+                        <canvas id="timelineCanvas"></canvas>
+                    </div>
+                    <div id="eventList" class="event-list"></div>
+                    <button id="clearEventsBtn" class="button button-danger">Usuń wszystkie wydarzenia</button>
+                </div>
+            </section>
+
+            <!-- ===== USTAWIENIA ===== -->
+            <section id="tab-settings" class="tab-content">
+                <div class="card">
+                    <h2>⚙️ Ustawienia</h2>
+                    <div class="input-group">
+                        <label>Przesunięcie epoki (dni chryzenickich od 1.01.0001)</label>
+                        <input type="number" id="epochOffset" value="0" step="0.0001" />
+                        <p class="hint">Ustaw wartość, aby dopasować kalendarz do własnej chronologii.</p>
+                    </div>
+                    <button id="saveSettingsBtn" class="button">Zapisz</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Uniwersum Chryzenit © 2026</p>
+        </footer>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Skrypty -->
+    <script src="utils.js"></script>
+    <script src="calendar.js"></script>
+    <script src="moon.js"></script>
+    <script src="timeline.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
